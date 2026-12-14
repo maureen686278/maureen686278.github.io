@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% comment %}後台「活動」新增的活動頁（_events/ 資料夾裡的每一個檔案＝一個活動）。內容全部在後台「活動」填寫，不用改這個檔案。{% endcomment %}{% assign t = page %}{% assign su = t.signup_url | strip %}{% if su == nil or su == empty %}{% assign su = s.links.line_url %}{% endif %}
+    <section class="topic-hero event-hero" aria-label="{{ t.title | escape }}">
+      <div class="motes motes--gold" data-motes="5" aria-hidden="true"></div>
+      <div class="wrap topic-hero__inner">
+        <div class="topic-hero__text">
+          <nav class="crumbs crumbs--left" aria-label="目前位置"><a href="{{ '/' | relative_url }}">首頁</a><span aria-hidden="true">›</span><a href="{{ '/' | relative_url }}#events">近期活動</a><span aria-hidden="true">›</span><span aria-current="page">{{ t.title | escape }}</span></nav>
+          {% if t.en and t.en != empty %}<p class="eyebrow" lang="en">{{ t.en | escape }}</p>{% endif %}
+          <h1>{{ t.title | escape }}</h1>
+          {% if t.status and t.status != empty %}<p class="event-status" data-status="{{ t.status | escape }}">{{ t.status | escape }}</p>{% endif %}
+          {% if t.summary and t.summary != empty %}<p class="topic-hero__lead">{{ t.summary | escape | newline_to_br }}</p>{% endif %}
+          {% include event-meta.html e=t %}
+          {% if t.status != '已結束' and su and su != empty %}<div class="btn-row">
+            <a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ t.button | default: '立即報名' | escape }}</a>
+          </div>{% endif %}
+        </div>
+        {% if t.image and t.image != empty %}<figure class="topic-hero__img topic-hero__img--full"><button type="button" class="zoomable event-hero__zoom" data-full="{{ t.image | relative_url }}" aria-label="放大活動海報"><img src="{{ t.image | relative_url }}" alt="{{ t.title | escape }} 活動海報"></button></figure>{% endif %}
+      </div>
+    </section>
+
+    {% assign body = content | strip %}<section class="section topic">
+      <div class="wrap wrap--narrow">
+        {% if body != empty %}<div class="topic__body reveal">{{ content }}</div>{% endif %}
+        {% if t.status != '已結束' and su and su != empty %}<p class="center-text"><a class="btn btn--gold" href="{{ su }}" target="_blank" rel="noopener">{{ t.button | default: '立即報名' | escape }}</a></p>{% endif %}
+        <p class="topic-form__back"><a class="topic__back" href="{{ '/' | relative_url }}#events">← 看所有近期活動</a></p>
+      </div>
+    </section>

@@ -15,7 +15,7 @@ layout: default
             <a class="btn btn--outline" href="#topic-detail">課程介紹</a>
           </div>
         </div>
-        {% if t.image and t.image != empty %}<figure class="topic-hero__img"><img{% include focus.html f=t.image_focus %} src="{{ t.image | relative_url }}" alt="{{ t.title | escape }}" width="520" height="520"></figure>{% endif %}
+        {% if t.image and t.image != empty %}<figure class="topic-hero__img topic-hero__img--full"><img{% include focus.html f=t.image_focus %} src="{{ t.image | relative_url }}" alt="{{ t.title | escape }}" width="520" height="520"></figure>{% endif %}
       </div>
     </section>
 

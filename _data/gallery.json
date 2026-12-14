@@ -1,60 +1,16 @@
 {
-  "items": [
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_4.webp",
-      "image_focus": "50% 15%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_5.webp",
-      "image_focus": "50% 15%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_6.webp",
-      "image_focus": "50% 50%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_2.webp",
-      "image_focus": "50% 15%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_3.webp",
-      "image_focus": "50% 15%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_1.webp",
-      "image_focus": "50% 15%",
-      "alt": "卡巴拉療癒",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_8.webp",
-      "image_focus": "50% 15%",
-      "alt": "脊椎伸展練習",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_11.webp",
-      "image_focus": "50% 15%",
-      "alt": "脊椎伸展練習",
-      "caption": ""
-    },
-    {
-      "image": "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_7.webp",
-      "image_focus": "",
-      "alt": "脊椎伸展練習",
-      "caption": ""
-    }
+  "photos": [
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_4.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_5.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_6.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_2.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_3.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_1.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_8.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_11.webp",
+    "/images/uploads/LINE_ALBUM_卡巴拉實體療癒課_261214_7.webp"
   ],
+  "videos": [],
   "eyebrow": "Moments",
   "heading": "課程與活動剪影",
   "intro": "每一次相聚，都是聲音與心靈的溫柔相遇。"

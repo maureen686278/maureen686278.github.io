@@ -85,6 +85,41 @@ collections:
       - { name: button, label: 報名按鈕文字（留空＝「我要報名」）, widget: string, required: false }
       - { name: signup_url, label: 其他報名連結（留空＝使用課程頁的線上報名表，報名資料會進 Google 試算表）, widget: string, required: false }
 
+  # ──────────────── 活動：按「新增」就多一個活動（首頁「近期活動」會自動顯示） ────────────────
+  - name: events
+    label: 活動（講座、體驗、檢測等）
+    label_singular: 活動
+    description: 按右上角「新增」就能新增一個活動。儲存後約 1–2 分鐘，首頁「近期活動」會自動出現，並有活動詳情頁與報名按鈕。活動結束後把「狀態」改成「已結束」，首頁就不再顯示。
+    icon: campaign
+    folder: _events
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}｜{{status}}"
+    sortable_fields: [order, title]
+    editor: { preview: false }
+    fields:
+      - { name: published, label: 顯示在網站上（關掉＝暫時隱藏這個活動）, widget: boolean, default: true }
+      - { name: order, label: 排列順序（數字小的排前面）, widget: number, value_type: int, default: 10, required: false }
+      - { name: title, label: ★ 活動名稱, widget: string }
+      - { name: en, label: 英文小標（可留空）, widget: string, required: false }
+      - { name: summary, label: ★ 一句話簡介, widget: text }
+      - { name: image, label: ★ 活動海報或主圖（會完整顯示、不裁切）, widget: image }
+      - { name: date, label: 活動日期（例 2027/1/18（六）、每週六），可留空, widget: string, required: false }
+      - { name: time, label: 活動時間（例 14:00–17:00），可留空, widget: string, required: false }
+      - { name: place, label: 活動地點, widget: string, required: false }
+      - { name: price, label: 費用（例 免費、NT$500），可留空, widget: string, required: false }
+      - name: status
+        label: 狀態（選「已結束」＝首頁不再顯示、也不顯示報名按鈕）
+        widget: select
+        options: [報名中, 即將額滿, 已額滿, 已結束]
+        default: 報名中
+      - { name: signup_url, label: 報名連結（例 LINE 預約網址、Google 表單；留空＝使用網站的 LINE 官方帳號連結）, widget: string, required: false }
+      - { name: button, label: 報名按鈕文字（留空＝「立即報名」）, widget: string, required: false }
+      - { name: body, label: 活動介紹（可分段）, widget: markdown, required: false }
+
   # ──────────────── 常用：經常更新的內容 ────────────────
   - name: updates
     label: 常用更新
@@ -196,21 +231,20 @@ collections:
           - { name: note, label: 下方說明（建議保留）, widget: string }
 
       - name: gallery
-        label: 相片集（老師相片、活動剪影）
+        label: 相片集・影片（活動剪影）
         file: _data/gallery.json
         format: json
         editor: { preview: false }
         fields:
-          - name: items
-            label: 相片（按「新增」放一張；可拖曳調整順序；有相片時網站才會出現這一區）
+          - { name: photos, label: 相片（按下去可一次選取多張上傳；可拖曳調整順序；照片會完整顯示不裁切）, widget: image, multiple: true, required: false }
+          - name: videos
+            label: 影片（先把影片上傳到 YouTube，再貼上網址；新增一筆＝一支影片）
             widget: list
             required: false
-            summary: "{{fields.alt}}"
+            summary: "{{fields.title}} {{fields.url}}"
             fields:
-              - { name: image, label: 相片, widget: image }
-              - { name: image_focus, label: 　↳ 人物位置（照片被裁切時要保留哪一部分；留空＝置中）, widget: select, required: false, options: [{ label: "置中", value: "50% 50%" }, { label: "偏上（保留頭部）", value: "50% 15%" }, { label: "偏下", value: "50% 85%" }, { label: "偏左", value: "15% 50%" }, { label: "偏右", value: "85% 50%" }, { label: "左上", value: "15% 15%" }, { label: "右上", value: "85% 15%" }] }
-              - { name: alt, label: 相片描述（給搜尋引擎與視障朋友，例 頌缽課程上課情形）, widget: string }
-              - { name: caption, label: 相片下方說明（可留空）, widget: string, required: false }
+              - { name: url, label: "YouTube 影片網址（例 https://youtu.be/xxxx 或 https://www.youtube.com/watch?v=xxxx）", widget: string }
+              - { name: title, label: 影片標題（可留空）, widget: string, required: false }
           - { name: eyebrow, label: 英文小字, widget: string }
           - { name: heading, label: 標題, widget: string }
           - { name: intro, label: 說明, widget: string, required: false }
@@ -955,7 +989,7 @@ collections:
               - { name: studio, label: 八吉祥・八種生命祝福, widget: boolean, default: true }
               - { name: course, label: 一日課程, widget: boolean, default: true }
               - { name: testimonials, label: 學員分享（有內容時才顯示）, widget: boolean, default: true }
-              - { name: gallery, label: 活動剪影（有相片時才顯示）, widget: boolean, default: true }
+              - { name: gallery, label: 活動剪影（有相片或影片時才顯示）, widget: boolean, default: true }
               - { name: register, label: 報名區＋右下角報名按鈕, widget: boolean, default: true }
               - { name: explore, label: 探索更多, widget: boolean, default: true }
               - { name: mission, label: 品牌使命, widget: boolean, default: true }

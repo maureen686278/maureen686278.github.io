@@ -19,6 +19,9 @@ collections:
   classes:
     output: true
     permalink: /classes/:name/
+  events:
+    output: true
+    permalink: /events/:name/
 
 defaults:
   - scope:
@@ -30,3 +33,9 @@ defaults:
       page_css: /css/awakening.css
       page_js: /js/awakening.js
       cta_href: "#register"
+  - scope:
+      path: ""
+      type: events
+    values:
+      layout: event
+      key: events
