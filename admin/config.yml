@@ -26,6 +26,11 @@ media_libraries:
           width: 1600
           height: 1600
 
+# 課程、活動的文字一律加上引號儲存，避免「10:00」這類時間被網站誤讀成數字
+output:
+  yaml:
+    quote: double
+
 collections:
   # ──────────────── 課程：按「新增」就多一堂課（自動產生課程頁，並出現在「所有課程」頁） ────────────────
   - name: classes
