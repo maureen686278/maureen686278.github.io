@@ -1227,3 +1227,20 @@ h1, h2, h3 { text-wrap: balance; }
 /* 頁尾「分享到 LINE」按鈕 */
 .footer__share { margin: 1.2em 0 .6em; }
 .footer__share .btn { gap: 8px; }
+
+/* 懸浮 LINE 按鈕：每一頁都看得到，固定在右下角（報名按鈕上方） */
+.float-line {
+  position: fixed; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); z-index: 41;
+  width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
+  background: #06C755; color: #fff; text-decoration: none;
+  box-shadow: 0 8px 22px rgba(6, 199, 85, .38), 0 0 0 4px rgba(255, 255, 255, .85);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.float-line svg { width: 30px; height: 30px; fill: currentColor; }
+.float-line::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #06C755; animation: floatLinePulse 2.4s infinite; pointer-events: none; }
+@keyframes floatLinePulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
+.float-line:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 26px rgba(6, 199, 85, .45), 0 0 0 4px rgba(255, 255, 255, .9); }
+.float-line__tip { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; background: #fff; color: #06A847; font-size: .82rem; font-weight: 600; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.float-line:hover .float-line__tip, .float-line:focus-visible .float-line__tip { opacity: 1; }
+@media (max-width: 600px) { .float-line { width: 52px; height: 52px; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom)); } .float-line svg { width: 27px; height: 27px; } }
+@media (prefers-reduced-motion: reduce) { .float-line::after { animation: none; } }
