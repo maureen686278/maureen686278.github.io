@@ -1,17 +1,31 @@
-{% comment %}首頁「近期活動」：後台「活動」新增的活動會自動出現在這裡（狀態選「已結束」或關掉「顯示在網站上」就不顯示）。{% endcomment %}{% assign evs = site.events | sort: 'order', 'last' %}{% capture ev_cards %}{% for v in evs %}{% if v.status != '已結束' %}{% assign vsu = v.signup_url | strip %}{% if vsu == nil or vsu == empty %}{% assign vsu = s.links.line_url %}{% endif %}<li class="event-card reveal">
-            {% if v.image and v.image != empty %}<a class="event-card__img" href="{{ v.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ v.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
+{% comment %}首頁「近期活動」：後台「活動」新增的活動會自動出現在這裡（狀態選「已結束」或關掉「顯示在網站上」就不顯示）。按「活動詳情」會在原頁面跳出視窗顯示完整介紹。{% endcomment %}{% assign evs = site.events | sort: 'order', 'last' %}{% capture ev_dialogs %}{% endcapture %}{% capture ev_cards %}{% for v in evs %}{% if v.status != '已結束' %}{% assign vsu = v.signup_url | strip %}{% if vsu == nil or vsu == empty %}{% assign vsu = s.links.line_url %}{% endif %}{% assign vid = v.url | replace: '/events/', '' | replace: '/', '' %}<li class="event-card reveal">
+            {% if v.image and v.image != empty %}<a class="event-card__img" href="{{ v.url | relative_url }}" data-event-dialog="ev-{{ vid }}" tabindex="-1" aria-hidden="true"><img src="{{ v.image | relative_url }}" alt="" loading="lazy"></a>{% endif %}
             <div class="event-card__body">
               {% if v.status and v.status != empty %}<p class="event-status" data-status="{{ v.status | escape }}">{{ v.status | escape }}</p>{% endif %}
-              <h3><a href="{{ v.url | relative_url }}">{{ v.title | escape }}</a></h3>
+              <h3><a href="{{ v.url | relative_url }}" data-event-dialog="ev-{{ vid }}">{{ v.title | escape }}</a></h3>
               {% if v.summary and v.summary != empty %}<p class="event-card__summary">{{ v.summary | escape }}</p>{% endif %}
               {% include event-meta.html e=v %}
               <div class="btn-row">
                 {% if vsu and vsu != empty %}<a class="btn btn--gold" href="{{ vsu }}" target="_blank" rel="noopener">{{ v.button | default: '立即報名' | escape }}<span class="visually-hidden">：{{ v.title | escape }}</span></a>{% endif %}
-                <a class="btn btn--outline" href="{{ v.url | relative_url }}">活動詳情</a>
+                <a class="btn btn--outline" href="{{ v.url | relative_url }}" data-event-dialog="ev-{{ vid }}">活動詳情</a>
               </div>
             </div>
           </li>
-          {% endif %}{% endfor %}{% endcapture %}{% assign ev_cards = ev_cards | strip %}{% if ev_cards != empty %}
+          {% capture one_dialog %}<dialog class="event-dialog" id="ev-{{ vid }}" aria-labelledby="ev-{{ vid }}-t">
+      <button type="button" class="event-dialog__close" aria-label="關閉視窗">×</button>
+      <div class="event-dialog__inner">
+        {% if v.image and v.image != empty %}<img class="event-dialog__img" src="{{ v.image | relative_url }}" alt="{{ v.title | escape }} 活動海報" loading="lazy">{% endif %}
+        <div class="event-dialog__text">
+          {% if v.status and v.status != empty %}<p class="event-status" data-status="{{ v.status | escape }}">{{ v.status | escape }}</p>{% endif %}
+          <h3 id="ev-{{ vid }}-t">{{ v.title | escape }}</h3>
+          {% if v.summary and v.summary != empty %}<p class="event-card__summary">{{ v.summary | escape }}</p>{% endif %}
+          {% include event-meta.html e=v %}
+          <div class="topic__body">{{ v.content }}</div>
+          {% if vsu and vsu != empty %}<p class="event-dialog__cta"><a class="btn btn--gold" href="{{ vsu }}" target="_blank" rel="noopener">{{ v.button | default: '立即報名' | escape }}</a></p>{% endif %}
+        </div>
+      </div>
+    </dialog>
+    {% endcapture %}{% assign ev_dialogs = ev_dialogs | append: one_dialog %}{% endif %}{% endfor %}{% endcapture %}{% assign ev_cards = ev_cards | strip %}{% if ev_cards != empty %}
     <section class="section events" id="events">
       <div class="wrap">
         <header class="heading reveal">
@@ -22,4 +36,5 @@
           {{ ev_cards }}
         </ul>
       </div>
-    </section>{% endif %}
+    </section>
+    {{ ev_dialogs }}{% endif %}

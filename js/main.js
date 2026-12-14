@@ -128,6 +128,22 @@
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   }
 
+  // 近期活動：按「活動詳情」在原頁面跳出視窗（瀏覽器不支援時就照常打開活動頁）
+  document.querySelectorAll('[data-event-dialog]').forEach(function (a) {
+    var dlg = document.getElementById(a.getAttribute('data-event-dialog'));
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      document.documentElement.classList.add('has-dialog');
+    });
+  });
+  document.querySelectorAll('.event-dialog').forEach(function (dlg) {
+    dlg.querySelector('.event-dialog__close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { document.documentElement.classList.remove('has-dialog'); });
+  });
   // 右下角報名按鈕：在首屏、課程、報名區與頁尾時隱藏，避免重複
   var cta = document.querySelector('.float-cta');
   if (cta && io) {

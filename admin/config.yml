@@ -116,7 +116,7 @@ collections:
         widget: select
         options: [報名中, 即將額滿, 已額滿, 已結束]
         default: 報名中
-      - { name: signup_url, label: 報名連結（例 LINE 預約網址、Google 表單；留空＝使用網站的 LINE 官方帳號連結）, widget: string, required: false }
+      - { name: signup_url, label: ★ 報名連結：貼上 Google 表單網址（按「傳送」→ 連結圖示 → 複製，例 https://forms.gle/xxxx）；訪客按報名按鈕會另開表單。留空＝改連到網站的 LINE 官方帳號, widget: string, required: false }
       - { name: button, label: 報名按鈕文字（留空＝「立即報名」）, widget: string, required: false }
       - { name: body, label: 活動介紹（可分段）, widget: markdown, required: false }
 
