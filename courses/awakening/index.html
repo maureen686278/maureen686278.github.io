@@ -46,6 +46,23 @@ cta_href: "#register"
     </div>
   </section>
 
+  <!-- 2b. 五感（只做簡短介紹） -->
+  {% if a.senses and a.senses.items and a.senses.items != empty %}<section class="aw-sec aw-sec--marble aw-senses" id="senses">
+    <div class="aw-wrap aw-center">
+      {% if a.senses.eyebrow and a.senses.eyebrow != empty %}<p class="aw-eyebrow aw-fade" lang="en">{{ a.senses.eyebrow | escape }}</p>{% endif %}
+      <h2 class="aw-h2 aw-fade">{{ a.senses.heading | escape }}</h2>
+      {% if a.senses.text and a.senses.text != empty %}<p class="aw-lead aw-narrow aw-fade">{{ a.senses.text | escape }}</p>{% endif %}
+      <ul class="aw-senses__list">
+        {% for x in a.senses.items %}<li class="aw-fade">
+          <img src="{{ x.image | relative_url }}" alt="" width="140" height="140" loading="lazy">
+          <span class="aw-senses__name">{{ x.name | escape }}</span>
+          {% if x.en and x.en != empty %}<span class="aw-senses__en" lang="en">{{ x.en | escape }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>{% endif %}
+
   <!-- 3. 四大核心面向 -->
   <section class="aw-sec aw-sec--marble" id="core">
     <div class="aw-wrap">

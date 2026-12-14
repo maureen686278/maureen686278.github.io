@@ -1195,3 +1195,8 @@ h1, h2, h3 { text-wrap: balance; }
   .event-dialog__inner { grid-template-columns: minmax(0, 340px) 1fr; gap: 34px; padding: 30px; align-items: start; }
   .event-dialog__img { position: sticky; top: 0; }
 }
+
+/* 首頁：近期活動按鈕（取代原本綠色 LINE 按鈕）；底部諮詢按鈕改為 LINE 綠色 */
+.btn--event { background: linear-gradient(135deg, #C9A25E, #A9823F); color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(169, 130, 63, .3); }
+.btn--event:hover { background: linear-gradient(135deg, #B8914D, #94712F); color: #fff; }
+.btn--consult { border-radius: 999px; padding-left: 2em; padding-right: 2em; }

@@ -15,7 +15,8 @@
       "長笛演奏 + 樂團指揮雙碩士",
       "二十餘年音樂教育經驗",
       "古希臘愛琴海五感療癒系統創始人"
-    ]
+    ],
+    "event_button": ""
   },
   "philosophy": {
     "eyebrow": "Ancient Greek Wisdom",
@@ -506,14 +507,14 @@
     "spacing": "compact"
   },
   "sections": {
-    "method": true,
+    "method": false,
     "studio": false,
     "course": true,
     "testimonials": true,
     "gallery": true,
     "register": true,
     "explore": true,
-    "mission": true,
+    "mission": false,
     "faq": true
   },
   "links": {

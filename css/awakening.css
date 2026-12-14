@@ -291,3 +291,11 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 .aw-h2, .aw-hero__title, .aw h3 { text-wrap: balance; }
 /* 「關於老師」標題：電腦上維持一行 */
 @media (min-width: 900px) { .aw-teacher__text .aw-h2 { font-size: clamp(1.5rem, 2.55vw, 2.2rem); letter-spacing: .06em; } }
+
+/* 一日覺醒課：五感（簡短） */
+.aw-senses__list { list-style: none; margin: clamp(28px, 5vw, 48px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 14px; max-width: 900px; }
+.aw-senses__list li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.aw-senses__list img { width: min(120px, 100%); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 1px solid rgba(200, 173, 119, .6); box-shadow: 0 12px 26px rgba(30, 50, 80, .12); }
+.aw-senses__name { font-family: var(--aw-serif); font-size: 1.1rem; letter-spacing: .2em; margin-top: 6px; }
+.aw-senses__en { font-family: var(--aw-deco); font-style: italic; font-size: .85rem; letter-spacing: .12em; color: #A9823F; }
+@media (min-width: 700px) { .aw-senses__list { grid-template-columns: repeat(5, 1fr); } .aw-senses__list img { width: 140px; } }

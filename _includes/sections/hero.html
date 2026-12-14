@@ -7,7 +7,6 @@
             <span>{{ ann.text | escape }}</span>
             {% if ann.link_text and ann.link_text != empty %}<span class="notice__more">{{ ann.link_text | escape }} →</span>{% endif %}
           </a>{% endif %}
-          {% include hero-events.html %}
           <p class="eyebrow hero-in" style="--d:1" lang="en">{{ s.hero.eyebrow | escape }}</p>
           <h1 class="hero-in" style="--d:2">{{ s.hero.title_line1 | escape }}<br><span class="shimmer">{{ s.hero.title_line2 | escape }}</span></h1>
           <p class="hero__tagline hero-in" style="--d:3">{{ s.hero.tagline | escape }}</p>
@@ -15,10 +14,7 @@
           <div class="btn-row hero-in" style="--d:5">
             {% if s.sections.course %}<a class="btn btn--green" href="{{ '/courses/awakening/' | relative_url }}">{{ s.hero.course_button | escape }}</a>{% endif %}
             {% if s.hero.training_button and s.hero.training_button != empty %}<a class="btn btn--outline" href="{{ '/courses/singing-bowl/' | relative_url }}">{{ s.hero.training_button | escape }}</a>{% endif %}
-            <a class="btn btn--line" href="{{ line_href }}"{% if s.links.line_url and s.links.line_url != empty %} target="_blank" rel="noopener"{% endif %}>
-              {% include line-icon.html %}
-              {{ s.buttons.line | escape }}
-            </a>
+            {% assign hero_ev = nil %}{% assign hevs = site.events | sort: 'order', 'last' %}{% for v in hevs %}{% if hero_ev == nil and v.status != '已結束' %}{% assign hero_ev = v %}{% endif %}{% endfor %}{% if hero_ev %}{% assign hev_id = hero_ev.url | replace: '/events/', '' | replace: '/', '' %}<a class="btn btn--event" href="{{ hero_ev.url | relative_url }}" data-event-dialog="ev-{{ hev_id }}">{{ s.hero.event_button | default: hero_ev.title | escape }}</a>{% endif %}
           </div>
         </div>
         {% assign hero_pf = s.hero.frame_style | default: "arch" %}<figure class="hero__photo pf pf--{{ hero_pf | escape }} hero-in" style="--d:2">

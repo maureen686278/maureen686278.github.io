@@ -377,6 +377,21 @@ collections:
               - { name: eyebrow, label: 英文標題, widget: string }
               - { name: heading, label: 中文標題, widget: string }
               - { name: paragraphs, label: 段落, widget: list, field: { name: p, label: 段落, widget: text } }
+          - name: senses
+            label: 2b. 五感（簡短介紹，五張圖）
+            widget: object
+            fields:
+              - { name: eyebrow, label: 英文小字, widget: string, required: false }
+              - { name: heading, label: 標題, widget: string }
+              - { name: text, label: 一句話說明（建議簡短、留點神秘感）, widget: text, required: false }
+              - name: items
+                label: 五感圖片
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: image, label: 圖片, widget: image }
+                  - { name: name, label: 名稱（例 聽覺）, widget: string }
+                  - { name: en, label: 英文（可留空）, widget: string, required: false }
           - name: core
             label: 3. 四大核心面向
             widget: object
@@ -757,6 +772,7 @@ collections:
               - { name: tagline, label: 標語, widget: string }
               - { name: lead, label: 說明（按 Enter 換行）, widget: text }
               - { name: course_button, label: 課程按鈕文字, widget: string }
+              - { name: event_button, label: 首頁活動按鈕文字（留空＝自動用最新活動的名稱；沒有進行中的活動就不顯示）, widget: string, required: false }
               - { name: training_button, label: 頌缽師培訓按鈕文字（留空＝不顯示這顆按鈕）, widget: string, required: false }
               - name: highlights
                 label: 首屏下方亮點（建議 3 項，照資歷原文）
