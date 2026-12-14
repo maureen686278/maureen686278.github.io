@@ -279,7 +279,6 @@ collections:
                 widget: select
                 options:
                   - { label: 品牌理念, value: /philosophy/ }
-                  - { label: 聲音美學, value: /method/ }
                   - { label: 關於㻴琳, value: /about/ }
                   - { label: 一日覺醒課, value: /courses/awakening/ }
                   - { label: 一日頌缽師培訓班, value: /courses/singing-bowl/ }
