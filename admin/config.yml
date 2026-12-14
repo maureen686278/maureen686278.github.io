@@ -107,8 +107,8 @@ collections:
       - { name: en, label: 英文小標（可留空）, widget: string, required: false }
       - { name: summary, label: ★ 一句話簡介, widget: text }
       - { name: image, label: ★ 活動海報或主圖（會完整顯示、不裁切）, widget: image }
-      - { name: date, label: 活動日期（例 2027/1/18（六）、每週六），可留空, widget: string, required: false }
-      - { name: time, label: 活動時間（例 14:00–17:00），可留空, widget: string, required: false }
+      - { name: event_date, label: 活動日期（例 2027/1/18（六）、每週六），可留空, widget: string, required: false }
+      - { name: event_time, label: 活動時間（例 14:00–17:00），可留空, widget: string, required: false }
       - { name: place, label: 活動地點, widget: string, required: false }
       - { name: price, label: 費用（例 免費、NT$500），可留空, widget: string, required: false }
       - name: status
