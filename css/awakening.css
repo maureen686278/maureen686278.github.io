@@ -299,3 +299,5 @@ html.js .aw-step.aw-fade.is-in { transform: none; }
 .aw-senses__name { font-family: var(--aw-serif); font-size: 1.1rem; letter-spacing: .2em; margin-top: 6px; }
 .aw-senses__en { font-family: var(--aw-deco); font-style: italic; font-size: .85rem; letter-spacing: .12em; color: #A9823F; }
 @media (min-width: 700px) { .aw-senses__list { grid-template-columns: repeat(5, 1fr); } .aw-senses__list img { width: 140px; } }
+
+.aw-senses .aw-lead { max-width: 48em; margin-left: auto; margin-right: auto; text-align: center; text-wrap: balance; }
