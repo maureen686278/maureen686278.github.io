@@ -1219,3 +1219,7 @@ h1, h2, h3 { text-wrap: balance; }
 /* 段落換行更整齊：小標說明在電腦上排成一行，手機上兩行等長；五感說明置中 */
 .page-head__lead { max-width: 780px; text-wrap: balance; }
 #philosophy .lead { text-wrap: balance; }
+/* 課程與活動剪影：框的大小一致，但相片完整顯示不裁切（橫的相片上下留白） */
+.gallery--full .gallery__item { background: rgba(255, 255, 255, .7); border-radius: 6px; }
+.gallery--full .gallery__item img { aspect-ratio: 3 / 4; object-fit: contain; object-position: 50% 50%; }
+.gallery--full .gallery__item:hover img { transform: scale(1.03); }
