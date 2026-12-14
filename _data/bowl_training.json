@@ -1,8 +1,10 @@
 {
+  "sessions": [],
   "seo_title": "㻴琳聲音美學｜一日頌缽師培訓班｜頌缽技法・一對一頌缽放鬆・實作演練",
   "seo_description": "由㻴琳 Maureen 老師親自帶領的一日頌缽師培訓班：認識頌缽與音色、敲擊與磨缽技法、一對一頌缽放鬆練習、使用安全與帶領禮儀，精緻小班、全程實作，結業可取得尼泊爾國際頌缽師證照。",
   "hero": {
     "image": "/images/uploads/4550.webp",
+    "image_focus": "",
     "image_alt": "㻴琳老師在環狀排列的頌缽中央帶領練習",
     "eyebrow": "Maureen · Singing Bowl Practitioner Training",
     "title": "一日頌缽師培訓班",
@@ -29,26 +31,37 @@
       {
         "title": "認識頌缽與音色",
         "en": "Know Your Bowls",
+        "tagline": "",
+        "text": "",
         "image": "/images/uploads/3716_0.webp",
+        "image_focus": "",
         "image_alt": "海邊白紗上排列的金色頌缽"
       },
       {
         "title": "敲擊與磨缽技法",
         "en": "Striking & Singing",
+        "tagline": "",
+        "text": "",
         "image": "/images/uploads/暖光頌缽與薰衣草靜物-1.webp",
+        "image_focus": "",
         "image_alt": "暖光下的頌缽、缽棒與薰衣草"
       },
       {
         "title": "一對一頌缽放鬆",
         "en": "Personal Sound Session",
+        "tagline": "",
+        "text": "",
         "image": "/images/uploads/溫暖靜謐的頌缽冥想時光-3.webp",
-        "image_alt": "手持頌缽在躺臥者身旁的一對一練習",
-        "image_focus": "50% 30%"
+        "image_focus": "50% 30%",
+        "image_alt": "手持頌缽在躺臥者身旁的一對一練習"
       },
       {
-        "title": "安全與帶領禮儀",
+        "title": "八項常用療癒技法",
         "en": "Care & Ethics",
+        "tagline": "",
+        "text": "",
         "image": "/images/uploads/暖光頌缽芳療靜物-2.webp",
+        "image_focus": "",
         "image_alt": "暖光下的頌缽靜物"
       }
     ]
@@ -80,20 +93,6 @@
     ],
     "note": "課程細節將在當天為您一一說明。"
   },
-  "audience": {
-    "eyebrow": "Is This For You",
-    "heading": "這堂課適合這樣的您",
-    "image": "/images/uploads/4585.webp",
-    "image_alt": "㻴琳老師手持頌缽站在明亮的空間中",
-    "items": [
-      "喜歡頌缽的聲音，想從頭好好學會敲擊與磨缽的您",
-      "已有頌缽，卻不確定自己用的方法對不對的您",
-      "想為家人、朋友帶來一段安靜放鬆時光的您",
-      "瑜伽、芳療、身心靈工作者，想在課程中加入頌缽的您",
-      "對聲音、音樂與生活美學有興趣的您"
-    ],
-    "closing": "不需要音樂或頌缽基礎，零基礎也能跟上。\n只需要一雙願意聆聽的耳朵。"
-  },
   "experiences": {
     "eyebrow": "Hands-On Practice",
     "heading": "全程實作，老師在旁陪練",
@@ -101,13 +100,17 @@
       {
         "title": "兩兩一組輪流練習",
         "en": "Partner Practice",
+        "text": "",
         "image": "/images/uploads/3720_0.webp",
+        "image_focus": "",
         "image_alt": "老師在躺臥的學員身旁示範使用頌缽"
       },
       {
         "title": "老師在旁逐一調整",
         "en": "Personal Guidance",
+        "text": "",
         "image": "/images/uploads/3721_0.webp",
+        "image_focus": "",
         "image_alt": "老師坐在躺臥者身旁，以多個頌缽練習"
       }
     ]
@@ -135,6 +138,7 @@
     "eyebrow": "Meet Maureen",
     "heading": "用音樂家的耳朵，陪您認識每一只缽。",
     "photo": "/images/uploads/5617_0.webp",
+    "photo_focus": "",
     "photo_alt": "㻴琳 Maureen 老師手捧頌缽",
     "name": "㻴琳 Maureen",
     "title": "聲音美學與心靈成長導師",
@@ -150,6 +154,21 @@
     ],
     "motto": "以樂為藥，讓祝福有聲。",
     "note": "上述為導師提供之學經歷；不代表具台灣心理師或醫事人員執業資格。"
+  },
+  "audience": {
+    "eyebrow": "Is This For You",
+    "heading": "這堂課適合這樣的您",
+    "image": "/images/uploads/4585.webp",
+    "image_focus": "",
+    "image_alt": "㻴琳老師手持頌缽站在明亮的空間中",
+    "items": [
+      "喜歡頌缽的聲音，想從頭好好學會敲擊與磨缽的您",
+      "已有頌缽，卻不確定自己用的方法對不對的您",
+      "想為家人、朋友帶來一段安靜放鬆時光的您",
+      "瑜伽、芳療、身心靈工作者，想在課程中加入頌缽的您",
+      "對聲音、音樂與生活美學有興趣的您"
+    ],
+    "closing": "不需要音樂或頌缽基礎，零基礎也能跟上。\n只需要一雙願意聆聽的耳朵。"
   },
   "info": {
     "eyebrow": "Singing Bowl Practitioner Training",
@@ -197,15 +216,15 @@
     "note": "費用、午餐與材料的收費方式以正式課程公告為準，歡迎先透過 LINE 詢問。",
     "button": "立即報名頌缽師培訓"
   },
-  "sessions": [],
   "form": {
+    "endpoint": "",
     "eyebrow": "Registration",
     "heading": "報名頌缽師培訓",
     "intro": "請留下您的聯絡方式，我們將於確認後與您聯繫。標示 * 為必填欄位。",
     "goals_placeholder": "例如：想學會為家人做頌缽放鬆、想在瑜伽課加入頌缽、已有頌缽想學正確手法……",
+    "no_session_label": "頌缽師培訓・下一梯次（公告後優先通知我）",
     "note_label": "其他備註",
     "note_hint": "選填，例如：是否已有頌缽、身體狀況",
-    "no_session_label": "頌缽師培訓・下一梯次（公告後優先通知我）",
     "consent": "我已閱讀並同意下方「隱私權政策」，同意㻴琳聲音美學為課程聯繫與報名作業蒐集、處理及使用上述個人資料。",
     "button": "送出報名",
     "success_title": "感謝您報名一日頌缽師培訓班。",
@@ -214,6 +233,7 @@
   },
   "closing": {
     "image": "/images/uploads/3716_0.webp",
+    "image_focus": "",
     "image_alt": "海邊的金色光線與頌缽",
     "poem": "一只缽，一根棒，\n一次溫柔的敲擊。\n\n當您學會聆聽聲音，\n也就學會了聆聽身旁的人。",
     "brand": "㻴琳 Maureen｜聲音美學・心靈成長",
