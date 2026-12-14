@@ -7,6 +7,7 @@
             <span>{{ ann.text | escape }}</span>
             {% if ann.link_text and ann.link_text != empty %}<span class="notice__more">{{ ann.link_text | escape }} →</span>{% endif %}
           </a>{% endif %}
+          {% include hero-events.html %}
           <p class="eyebrow hero-in" style="--d:1" lang="en">{{ s.hero.eyebrow | escape }}</p>
           <h1 class="hero-in" style="--d:2">{{ s.hero.title_line1 | escape }}<br><span class="shimmer">{{ s.hero.title_line2 | escape }}</span></h1>
           <p class="hero__tagline hero-in" style="--d:3">{{ s.hero.tagline | escape }}</p>
