@@ -167,7 +167,7 @@ cta_href: "#register"
         <h2 class="aw-h2 aw-h2--navy">{{ a.info.heading | escape }}</h2>
         <span class="aw-rule" aria-hidden="true"></span>
         <dl class="aw-info">
-          {% for r in a.info.rows %}<div><dt>{{ r.label | escape }}</dt><dd>{{ r.value | escape }}</dd></div>
+          {% assign has_ses = false %}{% if a.sessions and a.sessions != empty %}{% assign has_ses = true %}{% endif %}{% assign ses_places = a.sessions | map: 'place' | uniq | join: '、' | strip %}{% for r in a.info.rows %}{% if has_ses and r.label == '課程日期' %}{% else %}{% assign r_val = r.value %}{% if has_ses and r.label == '上課地點' and ses_places != empty %}{% assign r_val = ses_places %}{% endif %}<div><dt>{{ r.label | escape }}</dt><dd>{{ r_val | escape }}</dd></div>{% endif %}
           {% endfor %}
         </dl>
         {% if a.sessions and a.sessions != empty %}<div class="aw-sessions">
